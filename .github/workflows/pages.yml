@@ -4,7 +4,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [claude/zealous-galileo-h5xl77, main]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

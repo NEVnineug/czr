@@ -36,10 +36,12 @@ npm run check      # перевірка битих посилань, ресур�
 
 ## Перегляд на GitHub Pages
 
-Демо-версія публікується автоматично після кожного пушу (workflow `.github/workflows/pages.yml`):
+Демо-версія публікується автоматично після кожного пушу в гілку `main` (workflow `.github/workflows/pages.yml`):
 **https://nevnineug.github.io/czr/**
 
-- Одноразове налаштування: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+- Джерело в налаштуваннях: **Settings → Pages → Build and deployment → Source: GitHub Actions**. Середовище
+  `github-pages` дозволяє публікацію лише з `main`, тому зміни потрапляють на сайт після пушу або злиття в `main`.
+  Опублікувати вручну можна кнопкою **Actions → Deploy to GitHub Pages → Run workflow**.
 - Workflow збирає сайт командою `npm run build:pages` з префіксом `BASE_PATH=/czr`, перевіряє посилання та публікує
   результат. Перебіг видно у вкладці **Actions**.
 - Відмінності від бойової версії: сторінки закриті від індексації (`noindex`), щоб демо не конкурувало з czr.com.ua
