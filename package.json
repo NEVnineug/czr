@@ -9,7 +9,8 @@
     "build": "node scripts/build.mjs",
     "build:preview": "PREVIEW=1 node scripts/build.mjs",
     "serve": "node scripts/serve.mjs",
-    "check": "node scripts/check-links.mjs"
+    "check": "node scripts/check-links.mjs",
+    "build:pages": "PAGES=1 node scripts/build.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/montserrat": "^5.3.1",

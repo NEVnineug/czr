@@ -34,7 +34,24 @@ npm run check      # перевірка битих посилань, ресур�
 Щоб змінити телефони, графік, e-mail, соцмережі чи варіанти у формі запису, відредагуйте `src/templates/site.mjs`.
 Тексти послуг, лікарів і статей зберігаються в `content/*.json`. Після будь-якої зміни запустіть `npm run build`.
 
-## Розгортання
+## Перегляд на GitHub Pages
+
+Демо-версія публікується автоматично після кожного пушу (workflow `.github/workflows/pages.yml`):
+**https://nevnineug.github.io/czr/**
+
+- Одноразове налаштування: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+- Workflow збирає сайт командою `npm run build:pages` з префіксом `BASE_PATH=/czr`, перевіряє посилання та публікує
+  результат. Перебіг видно у вкладці **Actions**.
+- Відмінності від бойової версії: сторінки закриті від індексації (`noindex`), щоб демо не конкурувало з czr.com.ua
+  в пошуку. GitHub Pages не виконує PHP, тому форми лише перевіряють поля і повідомляють, що це демо-версія.
+- Локальна перевірка тієї ж збірки:
+
+  ```bash
+  PAGES=1 BASE_PATH=/czr OUT_DIR=dist-pages node scripts/build.mjs
+  BASE_PATH=/czr node scripts/serve.mjs 4174 dist-pages   # http://localhost:4174/czr/
+  ```
+
+## Розгортання на бойовому хостингу
 
 1. Завантажте вміст `dist/` у корінь хостингу (Apache + PHP).
 2. `dist/.htaccess` налаштовує HTTPS і адресу без www, 301-редиректи зі старих службових сторінок, кешування та стиснення.

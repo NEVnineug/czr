@@ -176,6 +176,12 @@
       const btn = $('button[type=submit]', form);
       const st = $('.form-status', form);
       const page = $('input[name=page]', form); if (page) page.value = location.href;
+      if (document.documentElement.hasAttribute('data-demo')) {
+        // GitHub Pages demo: static hosting can't send e-mail, so say so honestly instead of faking success
+        st.className = 'form-status is-success';
+        st.innerHTML = `Форма заповнена правильно. Це демо-версія сайту, тому заявку звідси не надіслано. Для запису зателефонуйте: ${PHONE_FALLBACK}.`;
+        return;
+      }
       btn.setAttribute('aria-busy', 'true');
       try {
         const res = await fetch(form.getAttribute('action'), { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
