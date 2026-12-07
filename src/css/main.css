@@ -311,7 +311,7 @@ body.is-locked { overflow: hidden; }
 .hero-card { position: absolute; z-index: 2; background: var(--paper); border-radius: var(--r-md); box-shadow: var(--shadow-2); padding: 1rem 1.15rem; display: grid; gap: .2rem; font-size: var(--fs-sm); }
 .hero-card b { font: 700 1rem/1.25 var(--font-display); color: var(--ink); }
 .hero-card--status { left: -2.5rem; bottom: 12%; min-width: 220px; }
-.hero-card--fmf { right: -1rem; top: 14%; max-width: 210px; display: flex; align-items: center; gap: .75rem; }
+.hero-card--fmf { right: -1rem; top: 14%; white-space: nowrap; line-height: 1.35; display: flex; align-items: center; gap: .75rem; }
 .hero-card--fmf .badge { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--green-50); color: var(--green-ink); }
 .hero-card--fmf .badge svg { width: 22px; height: 22px; }
 @media (max-width: 960px) {
