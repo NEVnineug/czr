@@ -1,0 +1,19 @@
+{
+  "name": "czr-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Центр здоров'я родини Людмили Лотоцької-Волкової — static website",
+  "type": "module",
+  "scripts": {
+    "images": "node scripts/images.mjs",
+    "build": "node scripts/build.mjs",
+    "build:preview": "PREVIEW=1 node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "check": "node scripts/check-links.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/montserrat": "^5.3.1",
+    "@fontsource-variable/open-sans": "^5.3.1",
+    "sharp": "^0.33.5"
+  }
+}

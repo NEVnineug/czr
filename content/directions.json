@@ -1,0 +1,105 @@
+[
+ {
+  "id": "pregnancy",
+  "title": "Вагітність",
+  "short": "Планування, ведення та діагностика вагітності",
+  "hub": "/services/vedennia-vahitnosti/",
+  "items": [
+   "/services/konsultatsiya-genetyka/planuvannia-vahitnosti/",
+   "/diahnostyka-vahitnosti/",
+   "/services/vedennia-vahitnosti/",
+   "/services/ultrazvukova-diagnostyka/uzd-pid-chas-vahitnosti-ta-osoblyvosti-kombinovanoho-prenatalnoho-skryninhu/",
+   "/services/uzd-skryninh-tretoho-trymestru/",
+   "/doplerometriia-pry-vahitnosti/",
+   "/services/ultrazvukova-diagnostyka/biofizychnyj-profil-plodu/",
+   "/kardiotokohrafiia-plodu-kth/",
+   "/services/tservikometriia-uzd-shyjky-matky-pry-vahitnosti/",
+   "/services/konsultatsiya-ginekologa/vedennia-vahitnosti/"
+  ]
+ },
+ {
+  "id": "genetics",
+  "title": "Генетика та пренатальна діагностика",
+  "short": "Консультації генетика, інвазивна та неінвазивна діагностика",
+  "hub": "/services/konsultatsiya-genetyka/",
+  "items": [
+   "/services/konsultatsiya-genetyka/",
+   "/konsultatsiia-henetyka-onlajn/",
+   "/services/medyko-henetychna-konsultatsiia/",
+   "/services/prenatalna-diahnostyka/",
+   "/amniotsentez/",
+   "/services/biopsiia-khorionu/"
+  ]
+ },
+ {
+  "id": "gynecology",
+  "title": "Гінекологія",
+  "short": "Профілактика, діагностика та лікування",
+  "hub": "/services/konsultatsiya-ginekologa/",
+  "items": [
+   "/services/konsultatsiya-ginekologa/",
+   "/services/onlajn-konsultatsiia-hinekoloha/",
+   "/services/konsultatsiya-ginekologa/profilaktychnyj-ohliad-v-hinekoloha/",
+   "/services/konsultatsiya-ginekologa/kolposkopiia/",
+   "/services/konsultatsiya-ginekologa/biopsiia-shyjky-matky/",
+   "/2000-2/",
+   "/likuvannia-dysplazii-shyjky-matky/",
+   "/likuvannia-endometriozu/",
+   "/likuvannia-zakhvoriuvan-shcho-peredaiutsia-statevym-shliakhom/",
+   "/likuvannia-virusu-papilomy-liudyny/",
+   "/likuvannia-bakterialnoho-vahinozu/",
+   "/likuvannia-porushennia-menstrualnoho-tsyklu/",
+   "/likuvannia-kolpitu/",
+   "/likuvannia-kisty-iaiechnyka/",
+   "/services/lazerne-vydalennia-kondylom/",
+   "/services/vvedennia-ta-vydalennia-spirali-u-lvovi/"
+  ]
+ },
+ {
+  "id": "ultrasound",
+  "title": "Ультразвукова діагностика",
+  "short": "УЗД для жінок, чоловіків і дітей",
+  "hub": "/services/ultrazvukova-diagnostyka/",
+  "items": [
+   "/services/ultrazvukova-diagnostyka/",
+   "/services/ultrazvukova-diagnostyka/uzd-v-hinekolohii/",
+   "/folikulometriia-u-lvovi/",
+   "/services/ultrazvukova-diagnostyka/uzd-molochnykh-zaloz/",
+   "/services/ultrazvukova-diagnostyka/uzd-shchytovydnoi-zalozy/",
+   "/services/ultrazvukova-diagnostyka/uzd-vnutrishnikh-orhaniv-vazhlyvyj-napriam-diialnosti-tsentru-zdorov-ia-rodyny/",
+   "/services/ultrazvukova-diagnostyka/uzd-v-urolohii/",
+   "/uzd-prostaty-peredmikhurovoi-zalozy-u-lvovi/",
+   "/services/uzd-dytyny-nejrosonohrafiia-kulshovi-suhloby-kolinni-suhloby/"
+  ]
+ },
+ {
+  "id": "endocrinology",
+  "title": "Ендокринологія",
+  "short": "Консультація ендокринолога",
+  "hub": "/konsultatsiia-endokrynoloha/",
+  "items": [
+   "/konsultatsiia-endokrynoloha/"
+  ]
+ },
+ {
+  "id": "rheumatology",
+  "title": "Ревматологія",
+  "short": "Діагностика та лікування захворювань суглобів",
+  "hub": "/services/revmatolog/",
+  "items": [
+   "/services/revmatolog/",
+   "/likuvannia-revmatoidnoho-artrytu/",
+   "/likuvannia-reaktyvnoho-artrytu/",
+   "/likuvannia-osteoartrozu/"
+  ]
+ },
+ {
+  "id": "urology",
+  "title": "Урологія",
+  "short": "Консультація уролога",
+  "hub": "/services/urolog/",
+  "items": [
+   "/services/urolog/"
+  ]
+ }
+]
