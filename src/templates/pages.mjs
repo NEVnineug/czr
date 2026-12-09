@@ -641,10 +641,137 @@ ${ctaBand()}`;
 
 /* =================================================================== 404 */
 export function notFoundPage(D) {
-  const body = `<section class="section notfound"><div class="container stack" style="--stack:1.25rem;justify-items:center">
-    <p class="display">404</p><h1 class="h2">Сторінку не знайдено</h1>
-    <p class="lead muted" style="max-width:34rem">Можливо, її перенесли або адреса введена з помилкою. Скористайтеся меню або перейдіть до розділів нижче.</p>
-    <div class="btn-row" style="justify-content:center"><a class="btn" href="/">На головну</a><a class="btn btn--ghost" href="/services/">Послуги</a><a class="btn btn--ghost" href="/doctors/">Лікарі</a><a class="btn btn--ghost" href="/contact/">Контакти</a></div>
-  </div></section>`;
+  // Illustrated 404 for a genetics & family clinic: an intact, gently turning DNA helix is "read" under a magnifier —
+  // the code is healthy, the page simply isn't in it.
+  const links = [
+    ['Усі послуги', '/services/'],
+    ['Ведення вагітності', '/services/vedennia-vahitnosti/'],
+    ['Генетика', '/services/konsultatsiya-genetyka/'],
+    ['Гінекологія', '/services/konsultatsiya-ginekologa/'],
+    ['УЗД', '/services/ultrazvukova-diagnostyka/'],
+    ['Лікарі', '/doctors/'],
+    ['Ціни', '/price/'],
+    ['Контакти', '/contact/'],
+  ];
+  const tel = site.phones[0];
+  // DNA helix: two backbones + base pairs, drawn one period wider than the view and scrolled sideways (reads as turning)
+  const P = 152, CY = 334, AMP = 34, W = 560 + P;
+  const yA = (x) => CY - AMP * Math.cos((2 * Math.PI * x) / P);
+  const yB = (x) => CY + AMP * Math.cos((2 * Math.PI * x) / P);
+  const strand = (f) => { let d = ''; for (let x = 0; x <= W; x += 4) d += `${x ? 'L' : 'M'}${x} ${f(x).toFixed(1)}`; return d; };
+  let pairs = '';
+  for (let x = P / 16; x < W; x += P / 8) {
+    const a = yA(x), b = yB(x), m = (a + b) / 2;
+    if (Math.abs(a - b) < 10) continue;
+    pairs += `<path d="M${x.toFixed(1)} ${a.toFixed(1)}V${m.toFixed(1)}" stroke="#a6d672"/><path d="M${x.toFixed(1)} ${m.toFixed(1)}V${b.toFixed(1)}" stroke="#babec1"/>`;
+  }
+  const helix = `<g class="cz404__helix"><g stroke-width="4" stroke-linecap="round">${pairs}</g><path d="${strand(yB)}" fill="none" stroke="#46494b" stroke-width="6" stroke-linecap="round"/><path d="${strand(yA)}" fill="none" stroke="#83c444" stroke-width="6" stroke-linecap="round"/></g>`;
+  const body = `<style>
+.cz404{position:relative;overflow:hidden;padding-block:clamp(3rem,2rem + 4vw,6rem) clamp(4rem,3rem + 4vw,7rem);background:var(--cream)}
+.cz404__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(2rem,1rem + 4vw,4.5rem);align-items:center}
+.cz404__title{margin:1rem 0 0;font-size:clamp(2rem,1.4rem + 2.4vw,3.3rem);line-height:1.06;letter-spacing:-.025em}
+.cz404__title span{color:var(--green-ink)}
+.cz404__lead{margin-top:1.1rem;max-width:36rem;color:var(--muted)}
+.cz404 .btn-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+.cz404__label{margin:2rem 0 .75rem;font:600 var(--fs-xs)/1.2 var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cz404__links{display:flex;flex-wrap:wrap;gap:.5rem}
+.cz404__links a{display:inline-flex;align-items:center;min-height:40px;padding:.45rem 1rem;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);font:600 .875rem/1.2 var(--font-display);color:var(--ink);text-decoration:none;transition:background-color .2s,border-color .2s,color .2s}
+.cz404__links a:hover{background:var(--green-50);border-color:var(--green);color:var(--green-ink)}
+.cz404__phone{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .75rem;margin-top:1.75rem;color:var(--muted);font-size:var(--fs-sm)}
+.cz404__phone a{display:inline-flex;align-items:center;gap:.5rem;font:700 1.15rem/1.2 var(--font-display);color:var(--ink);text-decoration:none}
+.cz404__phone a svg{width:20px;height:20px;color:var(--green-ink)}
+.cz404__phone a:hover{color:var(--green-ink)}
+.cz404__phone small{font-size:var(--fs-xs)}
+
+.cz404__art{position:relative;width:100%;max-width:580px;justify-self:center;padding:2.5rem 0 7.5rem}
+.cz404__art>svg{display:block;width:100%;height:auto}
+.cz404__arcs{fill:none;stroke:#babec1}
+.cz404__helix{animation:cz404Turn 5s linear infinite}
+.cz404__lens{animation:cz404Read 9s ease-in-out infinite}
+.cz404__base{animation:cz404Rise 6s linear infinite;opacity:0}
+.cz404__base:nth-of-type(2){animation-delay:-1.5s}
+.cz404__base:nth-of-type(3){animation-delay:-3s}
+.cz404__base:nth-of-type(4){animation-delay:-4.5s}
+.cz404__badge{position:absolute;right:0;top:0;display:inline-flex;align-items:center;gap:.6rem;padding:.45rem 1rem .45rem .45rem;border-radius:999px;background:var(--paper);box-shadow:var(--shadow-2);font:600 .9rem/1.2 var(--font-display);color:var(--ink);animation:cz404Float 6s ease-in-out infinite}
+.cz404__badge span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--green-50);color:var(--green-ink)}
+.cz404__badge svg{width:18px;height:18px}
+.cz404__card{position:absolute;left:0;bottom:0;width:min(320px,72%);padding:1rem 1.15rem;border-radius:var(--r-md);background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow-3);font-size:.875rem;line-height:1.45}
+.cz404__card h2{display:flex;align-items:center;gap:.5rem;margin:0 0 .65rem;font:700 .75rem/1.2 var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--green-ink)}
+.cz404__card h2 svg{width:18px;height:18px}
+.cz404__card dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem .8rem;margin:0}
+.cz404__card dt{color:var(--muted)}
+.cz404__card dd{margin:0;font-weight:600;color:var(--ink)}
+.cz404__card dd.is-ok{color:var(--green-ink)}
+
+@keyframes cz404Turn{from{transform:translateX(0)}to{transform:translateX(-152px)}}
+@keyframes cz404Read{0%,100%{transform:translateX(0)}50%{transform:translateX(330px)}}
+@keyframes cz404Rise{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-90px);opacity:0}}
+@keyframes cz404Float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (max-width:960px){.cz404__grid{grid-template-columns:minmax(0,1fr)}.cz404__art{max-width:540px}}
+@media (max-width:560px){
+  .cz404 .btn-row .btn{flex:1 1 100%}
+  .cz404__art{padding:3rem 0 0}
+  .cz404__card{position:relative;width:100%;margin-top:-.25rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .cz404__helix,.cz404__lens,.cz404__badge{animation:none}
+  .cz404__base{animation:none;opacity:.6}
+}
+</style>
+<section class="cz404" aria-labelledby="cz404-title">
+  <div class="container cz404__grid">
+    <div class="cz404__text">
+      <p class="eyebrow">Помилка 404</p>
+      <h1 class="cz404__title" id="cz404-title">Ми прочитали код сайту — <span>такої сторінки в ньому немає</span></h1>
+      <p class="lead cz404__lead">З вами все гаразд: просто посилання застаріло або в адресі є помилка. Оберіть потрібний розділ нижче або поверніться на головну — там усі напрями клініки.</p>
+      <div class="btn-row"><a class="btn" href="/">На головну ${A()}</a><button class="btn btn--ghost" type="button" data-book>Записатися на прийом</button></div>
+      <p class="cz404__label">Основні розділи</p>
+      <nav class="cz404__links" aria-label="Основні розділи">${links.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}</nav>
+      <p class="cz404__phone">Підкажемо телефоном: <a href="tel:${tel.tel}">${icon.phone}${esc(tel.label)}</a><small>${esc(tel.note)}</small></p>
+    </div>
+    <div class="cz404__art" aria-hidden="true">
+      <svg viewBox="0 0 560 420" focusable="false">
+        <defs>
+          <linearGradient id="cz404Fade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <mask id="cz404Mask"><rect x="16" y="280" width="528" height="110" fill="url(#cz404Fade)"/></mask>
+          <radialGradient id="cz404Glass" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#e5f2d6" stop-opacity=".35"/></radialGradient>
+        </defs>
+        <!-- logo-like arcs -->
+        <g class="cz404__arcs" stroke-width="1.4" transform="translate(120 10)">${(() => {
+          let d = '';
+          for (const r of [150, 122, 94]) for (const [a1, a2] of [[198, 228], [232, 266], [274, 308], [312, 342]]) {
+            const pt = (a) => [160 + r * Math.cos(a * Math.PI / 180), 190 + r * Math.sin(a * Math.PI / 180)].map((v) => v.toFixed(1));
+            const [x1, y1] = pt(a1), [x2, y2] = pt(a2);
+            d += `M${x1} ${y1}A${r} ${r} 0 0 1 ${x2} ${y2}`;
+          }
+          return `<path d="${d}"/>`;
+        })()}</g>
+        <!-- 404 -->
+        <text x="280" y="236" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="178" letter-spacing="-6" fill="#3f7319">404</text>
+        <!-- floating bases -->
+        <g font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="20" fill="#67a82b">
+          <text class="cz404__base" x="34" y="282">A</text><text class="cz404__base" x="62" y="296">T</text><text class="cz404__base" x="498" y="282">G</text><text class="cz404__base" x="526" y="296">C</text>
+        </g>
+        <!-- helix -->
+        <g mask="url(#cz404Mask)">${helix}</g>
+        <!-- magnifier reading the code -->
+        <g class="cz404__lens">
+          <circle cx="112" cy="334" r="44" fill="url(#cz404Glass)" stroke="#1d2321" stroke-width="7"/>
+          <path d="M143 365l30 30" stroke="#1d2321" stroke-width="12" stroke-linecap="round"/>
+          <path d="M88 316a26 26 0 0 1 18-10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="cz404__badge"><span>${icon.shield}</span>З вами все гаразд</div>
+      <div class="cz404__card">
+        <h2>${icon.dna}Розшифровка адреси</h2>
+        <dl>
+          <dt>Сторінка:</dt><dd>не знайдена</dd>
+          <dt>Код сайту:</dt><dd>у нормі</dd>
+          <dt>Рекомендація:</dt><dd class="is-ok">почати з головної</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>`;
   return layout({ path: '/404.html', title: 'Сторінку не знайдено - Центр здоров’я родини', description: 'Сторінку не знайдено.', body, noindex: true });
 }
